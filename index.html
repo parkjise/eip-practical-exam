@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정보처리기사 실기 12과목의 기출 유형 연습문제와 핵심 요약을 학습하세요.">
+  <meta name="color-scheme" content="light dark">
+  <title>정보처리기사 실기 | 실기노트</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./questions.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">학습 영역으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌘</span> 실기노트</a>
+      <nav class="views" aria-label="학습 메뉴">
+        <button data-view="all" aria-pressed="true">문제 풀이</button>
+        <button data-view="summary" aria-pressed="false">핵심 요약</button>
+        <button data-view="saved" aria-pressed="false">북마크</button>
+        <button data-view="wrong" aria-pressed="false">오답노트</button>
+      </nav>
+      <button class="icon-button theme-button" id="theme" aria-label="다크 모드" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-copy">
+        <p class="hero-label"><span aria-hidden="true"></span> 국가기술자격 실기 대비</p>
+        <h1 id="page-title">정보처리기사 실기</h1>
+        <p>기출 유형을 풀고, 핵심 개념과 틀린 문제를 복습하세요.</p>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="학습 현황">
+      <div class="stat"><span class="stat-icon violet" aria-hidden="true">▤</span><div><div class="stat-label">전체 문제</div><strong id="total">0</strong><span class="stat-unit">문제</span></div></div>
+      <div class="stat"><span class="stat-icon amber" aria-hidden="true">◆</span><div><div class="stat-label">핵심 문제</div><strong id="core-total">0</strong><span class="stat-unit">문제</span></div></div>
+      <div class="stat progress-stat"><span class="stat-icon mint" aria-hidden="true">✓</span><div><div class="stat-label">학습 완료율</div><strong id="percent">0%</strong><span id="done-count" class="stat-unit"></span></div><progress id="progress" aria-label="학습 완료율" value="0" max="100"></progress></div>
+    </section>
+
+    <div class="workspace" id="workspace">
+      <aside class="subjects" aria-label="과목 필터">
+        <h2>과목</h2>
+        <div id="subject-buttons"></div>
+      </aside>
+      <section class="study" aria-labelledby="view-title">
+        <div class="study-heading">
+          <h2 id="view-title" tabindex="-1">문제 풀이</h2>
+          <p id="result-count" role="status"></p>
+        </div>
+        <div class="filters">
+          <label class="mobile-subject"><span class="sr-only">과목</span><select id="subject"></select></label>
+          <label class="search-field"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">키워드 검색</span><input id="search" type="search" placeholder="문제, 정답, 개념 검색"></label>
+          <label class="switch-label" id="core-filter"><input id="core-only" type="checkbox"><span class="switch" aria-hidden="true"></span>핵심 문제만 보기</label>
+        </div>
+        <p id="storage-status" class="storage-status" role="status" hidden>이 브라우저에서 학습 기록을 저장할 수 없습니다. 현재 화면에서는 계속 학습할 수 있습니다.</p>
+        <div id="results" class="results"></div>
+        <nav id="pagination" class="pagination" aria-label="문제 페이지" hidden>
+          <button id="previous">이전</button><span id="page-number"></span><button id="next">다음</button>
+        </nav>
+      </section>
+    </div>
+    <noscript><p>문제를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </main>
+  <footer class="wrap footer">
+    <p>기출 유형을 반영해 작성한 연습문제입니다.</p>
+    <a href="https://www.q-net.or.kr/crf005.do?id=crf00503&amp;jmCd=1320">Q-Net 출제기준</a>
+  </footer>
+
+  <template id="question-template">
+    <article class="card">
+      <header class="card-header">
+        <span class="question-number"></span>
+        <span class="badge subject-badge"></span>
+        <span class="badge core-badge" hidden>핵심</span>
+        <span class="badge done-badge" hidden>완료</span>
+        <button class="icon-button bookmark" type="button" aria-pressed="false"><span class="bookmark-icon" aria-hidden="true"></span></button>
+      </header>
+      <h3 class="prompt"></h3>
+      <div class="prompt-code"></div>
+      <label class="answer-label">내 답안<textarea rows="2" placeholder="정답을 먼저 적어 보세요."></textarea></label>
+      <button class="reveal" type="button" aria-expanded="false">정답 및 해설 보기 <span class="chevron" aria-hidden="true"></span></button>
+      <div class="reveal-panel" inert>
+        <div class="reveal-clip">
+          <div class="solution">
+            <h4>정답</h4><div class="answer"></div>
+            <h4>상세 해설</h4><p class="explanation"></p>
+            <div class="grading" aria-label="자가 채점">
+              <button class="grade correct" type="button" aria-pressed="false">맞았어요</button>
+              <button class="grade wrong" type="button" aria-pressed="false">틀렸어요</button>
+              <button class="clear-grade" type="button" hidden>채점 지우기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
